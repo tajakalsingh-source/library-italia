@@ -101,10 +101,14 @@ function closeLesson() {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLesson(); });
 
+// Finestra "Lezioni con Podcast"
+const norm = s => String(s).replace(/^0+(?=\d)/, '');   // 008 = 8
+const hasLesson = c => LESSONS.some(l => norm(l.codice) === norm(c));
+
 function openInfoModal() {
     const modal = $('info-modal');
     document.querySelectorAll('#info-list li').forEach(li => {
-        const ok = LESSONS.some(l => l.codice === li.dataset.c);
+        const ok = hasLesson(li.dataset.c);
         li.classList.toggle('cursor-pointer', ok);
         li.classList.toggle('hover:text-amber-800', ok);
     });
@@ -119,7 +123,7 @@ function closeInfoModal() {
 }
 
 function openByCode(c) {
-    const i = LESSONS.findIndex(l => l.codice === c);
+    const i = LESSONS.findIndex(l => norm(l.codice) === norm(c));
     if (i < 0) return;
     closeInfoModal();
     openLesson(i);
